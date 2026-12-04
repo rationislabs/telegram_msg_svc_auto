@@ -3,7 +3,20 @@
 Every morning, one Telegram post per city with the day's weather: a short caption you can read in
 the notification, and a chart of today's temperature and chance of rain.
 
-<!-- screenshot of a post -->
+![The chart a post carries: today's temperature by the hour, with the high and low marked, and the chance of rain](docs/post.png)
+
+With the caption:
+
+```text
+☁️ Vienna, Vienna, AT · Monday 5 October
+14–22 °C · rain chance 0 % · wind up to 6 km/h
+Dry all day
+Air: up to AQI 51 · Moderate
+Tomorrow: 12–24 °C, mainly clear
+Weather data by Open-Meteo.com
+```
+
+(Both made from the test fixtures; the line marks when the post went out.)
 
 ## Set up
 
@@ -77,7 +90,8 @@ A run that didn't post every city fails, and GitHub emails you. The log says why
 ```bash
 uv run inv test      # offline; never contacts Telegram
 uv run inv lint
-uv run inv fixtures  # re-record the Open-Meteo responses the tests use
+uv run inv fixtures         # re-record the Open-Meteo responses the tests use
+uv run inv fixtures-answer  # and the answer bot's (Paris, Vienna's week, Auckland)
 ```
 
 ## Answer bot (stage 2)
