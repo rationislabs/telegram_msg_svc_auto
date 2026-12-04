@@ -8,8 +8,8 @@ dependencies = [
   "matplotlib>=3.11,<4",
   "httpx>=0.28,<1",
   "tzdata>=2025.1",
-  "starlette>=1.9.0",
-  "uvicorn>=0.54.0",
+  "starlette>=1.9.0,<2",
+  "uvicorn>=0.54.0,<1",
 ]
 
 [tool.uv]
@@ -20,6 +20,7 @@ dev = [
   "pytest>=9.1",
   "pytest-asyncio>=1.4",
   "respx>=0.23",
+  "httpx2>=2.17",  # starlette's TestClient uses it; plain httpx there is deprecated
   "ruff>=0.12",
   "invoke>=2.2",
 ]
